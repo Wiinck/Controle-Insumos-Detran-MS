@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Insumos - Detran</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 min-h-screen py-10 px-4 md:px-0">
+
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white p-6 rounded-xl shadow-md mb-8 text-center border-b-4 border-[#007A7A]">
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                📦 Registro de Envios de Suprimentos
+            </h1>
+            <p class="text-gray-500 mt-2 text-sm md:text-base">Controle de toners e kits para as unidades do Detran-MS</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Toners no Mês</p>
+                    <h3 class="text-3xl font-extrabold text-gray-900 mt-1">{{ total_toners }}</h3>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg text-gray-600">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Kits no Mês</p>
+                    <h3 class="text-3xl font-extrabold text-gray-900 mt-1">{{ total_kits }}</h3>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg text-gray-600">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-md mb-8">
+            <h2 class="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 border-b pb-2 border-gray-100">
+                ➕ Novo Cadastro
+            </h2>
+            
+            <form action="/cadastrar" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label for="localidade" class="text-sm font-semibold text-gray-600 mb-2">Localidade / Unidade</label>
+                    <input type="text" name="localidade" id="localidade" placeholder="Ex: Dourados" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-gray-50">
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="chamado-glpi" class="text-sm font-semibold text-gray-600 mb-2">Chamado GLPI</label>
+                    <input type="text" name="glpi" id="chamado-glpi" placeholder="Ex: 177524" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-gray-50">
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="codigo-psg" class="text-sm font-semibold text-gray-600 mb-2">Código PSG (Patrimônio)</label>
+                    <input type="text" name="psg" id="codigo-psg" placeholder="Ex: PSG4856" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-gray-50">
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="modelo-impressora" class="text-sm font-semibold text-gray-600 mb-2">Modelo da Impressora</label>
+                    <select name="modelo" id="modelo-impressora" 
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-gray-50">
+                        <option value="MS421 / MX321">MS421 / MX321</option>
+                        <option value="MS410">MS410</option>
+                        <option value="E360">E360</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col md:col-span-2">
+                    <label for="tipo-insumo" class="text-sm font-semibold text-gray-600 mb-2">Tipo de Insumo</label>
+                    <select name="tipo" id="tipo-insumo" 
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-gray-50">
+                        <option value="Toner">Toner</option>
+                        <option value="Kit">Kit</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2 mt-2">
+                    <button type="submit" 
+                        class="w-full bg-[#007A7A] hover:bg-[#005E5E] text-white font-bold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer text-center duration-200">
+                        Gravar Envio no Sistema
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 border-b border-gray-100 bg-gray-50">
+                <h2 class="text-xl font-bold text-gray-700 flex items-center gap-2">
+                    📋 Histórico de Envios Recentes
+                </h2>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#007A7A] text-white text-sm font-semibold uppercase tracking-wider">
+                            <th class="py-4 px-6">Localidade</th>
+                            <th class="py-4 px-6">GLPI</th>
+                            <th class="py-4 px-6">Impressora</th>
+                            <th class="py-4 px-6">PSG</th>
+                            <th class="py-4 px-6">Insumo</th>
+                            <th class="py-4 px-6 text-center">Excluir</th>
+                        </tr>
+                    </thead>
+
+                    
+                    <tbody class="divide-y divide-gray-200 text-sm md:text-base">
+                        {% for envio in dados %}
+                        <tr class="hover:bg-blue-50/50 transition-colors odd:bg-white even:bg-gray-50">
+                            <td class="py-4 px-6 font-medium text-gray-900">{{ envio[1] }}</td> <td class="py-4 px-6 text-blue-600 font-semibold">{{ envio[2] }}</td> <td class="py-4 px-6 text-gray-600">{{ envio[3] }}</td>             <td class="py-4 px-6 text-gray-600">{{ envio[4] }}</td>             <td class="py-4 px-6">
+                                {% if envio[5] == 'Toner' %}
+                                    <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-bold">{{ envio[5] }}</span>
+                                {% else %}
+                                    <span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full text-xs font-bold">{{ envio[5] }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="/excluir/{{ envio[0] }}" class="text-gray-400 hover:text-red-600 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            {% if not dados %}
+            <div class="p-8 text-center text-gray-400 text-sm">
+                Nenhum envio registrado até o momento.
+            </div>
+            {% endif %}
+        </div>
+        
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+</body>
+</html>
